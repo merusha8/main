@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>С Днём Голубых — Кринж поздравление</title>
+  <style>
+    :root{--bg1:#0f172a;--accent:#7dd3fc;--gold:#f59e0b}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial;background:radial-gradient(circle at 10% 20%,#061021 0%,var(--bg1) 40%), linear-gradient(120deg,#061428 0%, #081026 60%);color:#fff;overflow:hidden}
+    .stage{position:relative;width:100%;height:100vh;display:grid;place-items:center;padding:30px}
+    /* Mandala-ish circle */
+    .mandala{position:absolute;inset:8% auto auto 8%;width:420px;height:420px;border-radius:50%;filter:blur(18px) contrast(1.2);opacity:.28;background:conic-gradient(from 120deg,#ff6b6b, #f59e0b, #7dd3fc, #9b5de5, #ff6b6b)}
+    /* Floating paisleys (indian vibe) */
+    .paisley{position:absolute;width:220px;height:220px;left:12%;top:58%;opacity:.12;transform-origin:center;animation:floaty 8s ease-in-out infinite}
+    .paisley svg{width:100%;height:100%}
+    @keyframes floaty{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* Card with photo */
+    .card{position:relative;z-index:30;width:360px;max-width:90vw;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,0.06);backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,.6)}
+    .frame{position:relative;border-radius:12px;overflow:hidden;border:6px solid rgba(255,255,255,0.04)}
+    .frame img{display:block;width:100%;height:260px;object-fit:cover}
+    .caption{position:absolute;left:12px;right:12px;bottom:10px;padding:8px 12px;background:linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.12));border-radius:10px;font-weight:700;color:var(--accent);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+
+    /* Upload controls */
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .btn{cursor:pointer;padding:8px 12px;border-radius:10px;border:1px dashed rgba(255,255,255,.08);background:transparent;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#9b5de5);color:#04203b;border:none}
+
+    /* Confetti circles */
+    .confetti{position:absolute;inset:0;pointer-events:none;z-index:5}
+
+    /* Cringe stickers */
+    .sticker{position:absolute;z-index:40;font-size:18px;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,#fff3 0,#fff2 100%);color:#fff;backdrop-filter: blur(2px);transform:rotate(-12deg);box-shadow:0 6px 22px rgba(0,0,0,.45)}
+    .st1{left:8%;top:12%}
+    .st2{right:6%;top:10%;transform:rotate(10deg)}
+    .st3{left:6%;bottom:16%}
+
+    /* Decorative lines */
+    .sparkle{position:absolute;inset:auto 24px 24px auto;width:60px;height:60px;border-radius:50%;box-shadow:0 8px 30px rgba(125,211,252,.12);opacity:.7;transform:translateZ(0)}
+
+    /* Mobile tweaks */
+    @media (max-width:600px){.mandala{display:none}.frame img{height:200px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="mandala" aria-hidden="true"></div>
+
+    <div class="paisley" aria-hidden="true">
+      <!-- simple paisley SVG -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(100,100)">
+          <path d="M-20,-60 C60,-80 90,-10 20,40 C-40,90 -90,50 -80,10 C-70,-20 -30,-50 -20,-60 Z" fill="url(#g)"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#fb923c"/>
+              <stop offset="1" stop-color="#7dd3fc"/>
+            </linearGradient>
+          </defs>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card" role="main">
+      <div class="frame" id="photoFrame">
+        <img id="personPhoto" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%2308121a'/><text x='50%' y='50%' fill='%237dd3fc' font-size='26' font-family='Arial' text-anchor='middle' alignment-baseline='middle'>Загрузите фото</text></svg>" alt="photo">
+        <div class="caption" id="captionText">с днем голубых</div>
+      </div>
+
+      <div class="controls">
+        <label class="btn" id="uploadLabel">📸 Загрузить фото
+          <input id="fileInput" type="file" accept="image/*" style="display:none">
+        </label>
+        <button class="btn primary" id="cringeBtn">✨ Сделать кринж</button>
+        <button class="btn" id="resetBtn">Сброс</button>
+      </div>
+
+      <p style="opacity:.7;font-size:13px;margin-top:10px">Нажмите «Сделать кринж» — появятся индийские анимации, стикеры и конфетти.</p>
+    </div>
+
+    <div class="sticker st1">OMG BLESSINGS</div>
+    <div class="sticker st2">NAAMASTE ♥</div>
+    <div class="sticker st3">SO CRINGE</div>
+
+    <canvas class="confetti" id="confettiCanvas"></canvas>
+    <div class="sparkle" style="right:32px;top:32px"></div>
+  </div>
+
+  <script>
+    // Simple image loader
+    const fileInput = document.getElementById('fileInput');
+    const personPhoto = document.getElementById('personPhoto');
+    const captionText = document.getElementById('captionText');
+    fileInput.addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(!f) return;
+      const url = URL.createObjectURL(f);
+      personPhoto.src = url;
+    });
+
+    // Cringe button triggers decorations + animations
+    const cringeBtn = document.getElementById('cringeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const stickers = document.querySelectorAll('.sticker');
+    cringeBtn.addEventListener('click', ()=>{
+      // stickers dance
+      stickers.forEach((s,i)=>{
+        s.style.transition = 'transform 700ms cubic-bezier(.2,.9,.2,1),opacity 800ms';
+        s.style.opacity = 1;
+        s.style.transform = `translateY(${(i+1)*-8}px) rotate(${(i-1)*12}deg) scale(1.03)`;
+      });
+      // caption shimmer
+      captionText.animate([{filter:'blur(0px) drop-shadow(0 0 0 transparent)'},{filter:'blur(0px) drop-shadow(0 6px 12px rgba(125,211,252,.6)'}],{duration:900,iterations:3});
+      // floating pulse on frame
+      const frame = document.getElementById('photoFrame');
+      frame.animate([{transform:'translateY(0) rotate(-1deg)'},{transform:'translateY(-12px) rotate(1deg)'},{transform:'translateY(0) rotate(-1deg)'}],{duration:1500,iterations:2});
+
+      // start confetti
+      startConfetti();
+      // small 'rangoli' blooms
+      bloomRangoli();
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      stickers.forEach(s=>{s.style.transform='none';s.style.opacity='.95'});
+      captionText.style.filter='none';
+      stopConfetti();
+    });
+
+    /* --- Confetti (canvas) --- */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, running=false, pieces=[];
+    function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+    addEventListener('resize',resize);resize();
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function createPiece(){return{
+      x:rand(0,W), y:-10, r:rand(6,12), vx:rand(-1.5,1.5), vy:rand(2,6),
+      ang:rand(0,Math.PI*2), va:rand(-0.1,0.1), color:['#7dd3fc','#ff6b6b','#f59e0b','#9b5de5'][Math.floor(rand(0,4))]
+    }}
+    function startConfetti(){ if(running) return; running=true; pieces=[]; for(let i=0;i<120;i++) pieces.push(createPiece()); loop() }
+    function stopConfetti(){ running=false }
+    function loop(){ if(!running) return; ctx.clearRect(0,0,W,H); for(let p of pieces){ p.x+=p.vx; p.y+=p.vy; p.ang+=p.va; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.ang); ctx.fillStyle=p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6); ctx.restore(); if(p.y>H+50){Object.assign(p,createPiece()); p.y=-20} } requestAnimationFrame(loop) }
+
+    /* Rangoli-ish blooms using DOM SVG elements */
+    function bloomRangoli(){
+      const s = document.createElement('div');
+      s.style.position='absolute'; s.style.left=rand(20,80)+'%'; s.style.top=rand(20,80)+'%'; s.style.zIndex=25; s.style.pointerEvents='none';
+      s.innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><g transform="translate(70,70)">${new Array(8).fill(0).map((_,i)=>`<path d="M0 -24 C12 -10 28 -10 34 6 C10 20 -6 28 -24 20 Z" fill="${['#ff6b6b','#f59e0b','#7dd3fc','#9b5de5'][i%4]}" transform="rotate(${i*45})"></path>`).join('')}</g></svg>`;
+      document.body.appendChild(s);
+      s.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.05)',opacity:1},{transform:'scale(0.9)',opacity:0}],{duration:1600, easing:'ease-out'}).onfinish=()=>s.remove();
+    }
+
+  </script>
+</body>
+</html>
